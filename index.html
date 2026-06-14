@@ -93,9 +93,7 @@
     margin-top: 8px;
   }
 
-  .title-logo h1 span {
-    color: var(--blue);
-  }
+  .title-logo h1 span { color: var(--blue); }
 
   .title-buttons {
     display: flex;
@@ -118,24 +116,12 @@
     gap: 14px;
     -webkit-tap-highlight-color: transparent;
   }
-
   .title-btn:active { transform: scale(0.97); background: #2a3a60; }
 
   .title-btn .btn-icon { font-size: 28px; line-height: 1; }
-
   .title-btn .btn-text { flex: 1; }
-
-  .title-btn .btn-name {
-    font-size: 17px;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .title-btn .btn-sub {
-    font-size: 12px;
-    color: rgba(255,255,255,0.55);
-    margin-top: 2px;
-  }
+  .title-btn .btn-name { font-size: 17px; font-weight: 700; color: #fff; }
+  .title-btn .btn-sub  { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
 
   .title-btn .btn-badge {
     font-size: 12px;
@@ -148,6 +134,7 @@
   .badge-medium { background: #e67e22; color: #fff; }
   .badge-easy   { background: #27ae60; color: #fff; }
 
+  /* 記録ボタン：タイトルボタンと同スタイル */
   .title-bottom {
     padding-bottom: 40px;
     padding-top: 32px;
@@ -158,35 +145,36 @@
   .record-btn {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: transparent;
-    border: 1.5px solid rgba(255,255,255,0.2);
-    border-radius: 10px;
-    padding: 14px;
+    background: var(--bg2);
+    border: 2px solid rgba(126,200,227,0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
     cursor: pointer;
-    color: rgba(255,255,255,0.7);
-    font-size: 15px;
+    transition: all 0.18s;
+    text-align: left;
+    gap: 14px;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
-    transition: all 0.18s;
   }
-  .record-btn:active { background: rgba(255,255,255,0.08); }
+  .record-btn:active { transform: scale(0.97); background: #2a3a60; }
+  .record-btn .btn-icon { font-size: 28px; line-height: 1; }
+  .record-btn .btn-name { font-size: 17px; font-weight: 700; color: #fff; }
 
   /* ===== GAME SCREEN ===== */
   #screen-game {
-    background: #2d2d2d;
+    background: #c0c0c0;
     overflow: hidden;
   }
 
+  /* ヘッダー：3カラム構成で中央に爆弾数・リセット・タイマー */
   .game-header {
     background: var(--panel);
     border-bottom: 3px solid var(--panel-dk);
     box-shadow: inset -2px -2px 0 var(--panel-sh), inset 2px 2px 0 var(--panel-hi);
-    padding: 8px 12px;
-    display: flex;
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
     align-items: center;
-    gap: 10px;
     flex-shrink: 0;
   }
 
@@ -205,29 +193,33 @@
     -webkit-tap-highlight-color: transparent;
   }
   .back-btn:active {
-    border-top: 2px solid var(--panel-dk);
-    border-left: 2px solid var(--panel-dk);
-    border-right: 2px solid var(--panel-hi);
-    border-bottom: 2px solid var(--panel-hi);
+    border-top-color: var(--panel-dk); border-left-color: var(--panel-dk);
+    border-right-color: var(--panel-hi); border-bottom-color: var(--panel-hi);
   }
 
-  .header-lcd-group {
+  .header-center {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex: 1;
     justify-content: center;
+    gap: 8px;
+  }
+
+  .lcd-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
   }
 
   .lcd-box {
     background: #1a1a1a;
-    border: 2px inset #808080;
+    border: 2px solid;
     border-top-color: #404040;
     border-left-color: #404040;
     border-bottom-color: #c0c0c0;
     border-right-color: #c0c0c0;
-    padding: 4px 8px;
-    min-width: 60px;
+    padding: 3px 6px;
+    min-width: 58px;
     text-align: center;
     font-size: 20px;
     font-weight: 900;
@@ -256,19 +248,63 @@
     -webkit-tap-highlight-color: transparent;
   }
   .reset-btn:active {
-    border-top: 2px solid var(--panel-dk);
-    border-left: 2px solid var(--panel-dk);
-    border-right: 2px solid var(--panel-hi);
-    border-bottom: 2px solid var(--panel-hi);
+    border-top-color: var(--panel-dk); border-left-color: var(--panel-dk);
+    border-right-color: var(--panel-hi); border-bottom-color: var(--panel-hi);
   }
 
+  /* モード切替バー */
+  .mode-bar {
+    background: var(--panel);
+    border-bottom: 2px solid var(--panel-dk);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 10px;
+    flex-shrink: 0;
+  }
+
+  .mode-label { font-size: 12px; color: #555; font-weight: 700; }
+
+  .mode-toggle {
+    display: flex;
+    border: 2px solid var(--panel-dk);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .mode-toggle button {
+    background: var(--panel);
+    border: none;
+    padding: 5px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #444;
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.1s;
+  }
+
+  .mode-toggle button.active {
+    background: var(--panel-dk);
+    color: #fff;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.4);
+  }
+
+  .mode-toggle button:first-child { border-right: 1px solid var(--panel-dk); }
+
+  /* 盤面 */
   .game-board-wrap {
     flex: 1;
     overflow: auto;
     display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
     padding: 8px;
+    background: #c0c0c0;
   }
 
   #game-board {
@@ -280,6 +316,7 @@
     border-right-color: var(--panel-hi);
     border-bottom-color: var(--panel-hi);
     background: var(--panel);
+    flex-shrink: 0;
   }
 
   .cell {
@@ -300,7 +337,6 @@
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-    transition: none;
     flex-shrink: 0;
     position: relative;
   }
@@ -327,19 +363,15 @@
   .n7 { color: #000000; }
   .n8 { color: #808080; }
 
-  .flag-indicator { font-size: calc(var(--cell-size) * 0.5); line-height: 1; }
-
-  /* ===== OVERLAY (win/lose) ===== */
+  /* ===== OVERLAY ===== */
   .overlay {
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background: rgba(0,0,0,0.75);
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     z-index: 100;
-    gap: 20px;
   }
   .overlay.show { display: flex; }
 
@@ -357,111 +389,64 @@
   .overlay-sub   { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
   .overlay-time  { font-size: 32px; font-weight: 900; font-family: monospace; color: var(--blue); margin-bottom: 4px; }
   .overlay-best  { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
-
-  .overlay-btns { display: flex; gap: 12px; }
+  .overlay-btns  { display: flex; gap: 12px; }
 
   .ov-btn {
-    flex: 1;
-    padding: 12px 16px;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
+    flex: 1; padding: 12px 16px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .ov-btn-primary { background: var(--blue); color: #1a2035; }
+  .ov-btn-primary   { background: var(--blue); color: #1a2035; }
   .ov-btn-secondary { background: rgba(255,255,255,0.12); color: #fff; }
 
   /* ===== RECORD SCREEN ===== */
-  #screen-record {
-    background: var(--bg);
-    flex-direction: column;
-  }
+  #screen-record { background: var(--bg); flex-direction: column; }
 
   .record-header {
-    display: flex;
-    align-items: center;
+    display: flex; align-items: center;
     padding: 16px;
     border-bottom: 1px solid rgba(255,255,255,0.1);
-    gap: 12px;
-    flex-shrink: 0;
+    gap: 12px; flex-shrink: 0;
   }
-
   .record-header h2 { font-size: 18px; font-weight: 900; }
-
   .record-header .back-icon {
-    background: none;
-    border: none;
-    color: var(--blue);
-    font-size: 22px;
-    cursor: pointer;
-    padding: 4px;
+    background: none; border: none;
+    color: var(--blue); font-size: 22px; cursor: pointer; padding: 4px;
   }
 
   .record-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 14px;
   }
 
   .record-card {
     background: var(--bg2);
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 14px;
-    padding: 18px;
+    border-radius: 14px; padding: 18px;
   }
-
   .record-card-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
   }
-
-  .record-card-header .rc-icon { font-size: 24px; }
-  .record-card-header .rc-name { font-size: 16px; font-weight: 700; }
-  .record-card-header .rc-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: auto; }
-
+  .record-card-header .rc-icon  { font-size: 24px; }
+  .record-card-header .rc-name  { font-size: 16px; font-weight: 700; }
+  .record-card-header .rc-badge {
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 20px; margin-left: auto;
+  }
   .record-rows { display: flex; flex-direction: column; gap: 8px; }
-
   .record-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    background: rgba(0,0,0,0.2);
-    border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: rgba(0,0,0,0.2); border-radius: 8px;
   }
-
   .record-row .rr-label { font-size: 13px; color: rgba(255,255,255,0.6); }
   .record-row .rr-value { font-size: 16px; font-weight: 700; font-family: monospace; color: var(--blue); }
   .record-row .rr-value.none { color: rgba(255,255,255,0.3); font-family: inherit; font-size: 13px; }
 
   .record-reset {
-    margin: 8px 16px 24px;
-    padding: 13px;
-    background: transparent;
-    border: 1px solid rgba(231,76,60,0.4);
-    border-radius: 10px;
-    color: #e74c3c;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Long press hint */
-  .flag-hint {
-    flex-shrink: 0;
-    background: rgba(0,0,0,0.4);
-    text-align: center;
-    padding: 5px;
-    font-size: 11px;
-    color: rgba(255,255,255,0.45);
+    margin: 8px 16px 24px; padding: 13px;
+    background: transparent; border: 1px solid rgba(231,76,60,0.4);
+    border-radius: 10px; color: #e74c3c; font-size: 14px; font-weight: 700;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
 </style>
 </head>
@@ -481,7 +466,7 @@
           <span class="btn-icon">🔴</span>
           <span class="btn-text">
             <div class="btn-name">上級コース</div>
-            <div class="btn-sub">30×16 ・ 地雷99個</div>
+            <div class="btn-sub" id="sub-hard">16×30 ・ 地雷99個</div>
           </span>
           <span class="btn-badge badge-hard">HARD</span>
         </button>
@@ -489,7 +474,7 @@
           <span class="btn-icon">🟠</span>
           <span class="btn-text">
             <div class="btn-name">中級コース</div>
-            <div class="btn-sub">16×16 ・ 地雷40個</div>
+            <div class="btn-sub" id="sub-medium">9×20 ・ 地雷40個</div>
           </span>
           <span class="btn-badge badge-medium">MEDIUM</span>
         </button>
@@ -505,7 +490,8 @@
     </div>
     <div class="title-bottom">
       <button class="record-btn" onclick="showScreen('record')">
-        🏆 &nbsp;記　録
+        <span class="btn-icon">🏆</span>
+        <span class="btn-name">記　録</span>
       </button>
     </div>
   </div>
@@ -515,22 +501,33 @@
 <div id="screen-game" class="screen">
   <div class="game-header">
     <button class="back-btn" onclick="showScreen('title')" title="タイトルへ">◀</button>
-    <div class="header-lcd-group">
-      <div>
-        <div class="lcd-label" style="text-align:center;">💣</div>
+    <div class="header-center">
+      <div class="lcd-group">
+        <div class="lcd-label">💣 地雷</div>
         <div class="lcd-box" id="mine-count">000</div>
       </div>
       <button class="reset-btn" id="reset-btn" onclick="resetGame()" title="リセット">🙂</button>
-      <div>
-        <div class="lcd-label" style="text-align:center;">⏱</div>
+      <div class="lcd-group">
+        <div class="lcd-label">⏱ タイム</div>
         <div class="lcd-box" id="timer-display">000</div>
       </div>
     </div>
+    <!-- 右側空白（グリッドバランス用） -->
+    <div></div>
   </div>
+
+  <!-- モード切替ボタン -->
+  <div class="mode-bar">
+    <span class="mode-label">タップ操作：</span>
+    <div class="mode-toggle">
+      <button id="mode-dig" class="active" onclick="setMode('dig')">⛏ 掘る</button>
+      <button id="mode-flag" onclick="setMode('flag')">🚩 旗</button>
+    </div>
+  </div>
+
   <div class="game-board-wrap">
     <div id="game-board"></div>
   </div>
-  <div class="flag-hint">長押しで🚩フラグを立てる</div>
 </div>
 
 <!-- ==================== RECORD ==================== -->
@@ -552,95 +549,93 @@
     <div class="overlay-time"  id="ov-time"></div>
     <div class="overlay-best"  id="ov-best"></div>
     <div class="overlay-btns">
-      <button class="ov-btn ov-btn-primary"    onclick="resetGame()">もう一度</button>
-      <button class="ov-btn ov-btn-secondary"  onclick="showScreen('title')">タイトルへ</button>
+      <button class="ov-btn ov-btn-primary"   onclick="resetGame()">もう一度</button>
+      <button class="ov-btn ov-btn-secondary" onclick="showScreen('title')">タイトルへ</button>
     </div>
   </div>
 </div>
 
 <script>
-// ===================== SAKURA ANIMATION =====================
+// ===================== SAKURA =====================
 (function() {
   const canvas = document.getElementById('sakura-canvas');
   const ctx = canvas.getContext('2d');
   let petals = [];
-  let animId;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   function createPetal() {
-    return {
-      x: Math.random() * canvas.width,
-      y: -20,
-      size: Math.random() * 8 + 5,
-      speedY: Math.random() * 1.2 + 0.4,
-      speedX: Math.random() * 0.8 - 0.4,
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.06,
-      alpha: Math.random() * 0.5 + 0.3,
-      sway: Math.random() * 0.6,
-      swayOffset: Math.random() * Math.PI * 2
-    };
+    return { x: Math.random()*canvas.width, y: -20,
+      size: Math.random()*8+5, speedY: Math.random()*1.2+0.4,
+      speedX: Math.random()*0.8-0.4, rot: Math.random()*Math.PI*2,
+      rotSpeed: (Math.random()-0.5)*0.06, alpha: Math.random()*0.5+0.3,
+      sway: Math.random()*0.6, swayOffset: Math.random()*Math.PI*2 };
   }
-
   function drawPetal(p, t) {
-    ctx.save();
-    ctx.globalAlpha = p.alpha;
-    ctx.translate(p.x + Math.sin(t * 0.001 * p.sway + p.swayOffset) * 30, p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = '#ffb7c5';
-    ctx.beginPath();
-    ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.save(); ctx.globalAlpha = p.alpha;
+    ctx.translate(p.x + Math.sin(t*0.001*p.sway+p.swayOffset)*30, p.y);
+    ctx.rotate(p.rot); ctx.fillStyle = '#ffb7c5';
+    ctx.beginPath(); ctx.ellipse(0,0,p.size,p.size*0.6,0,0,Math.PI*2); ctx.fill();
     ctx.restore();
   }
-
   let lastTime = 0;
   function animate(t) {
-    animId = requestAnimationFrame(animate);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (t - lastTime > 180) {
-      petals.push(createPetal());
-      lastTime = t;
-    }
+    requestAnimationFrame(animate);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if (t - lastTime > 180) { petals.push(createPetal()); lastTime = t; }
     petals = petals.filter(p => p.y < canvas.height + 30);
-    petals.forEach(p => {
-      p.y += p.speedY;
-      p.x += p.speedX;
-      p.rot += p.rotSpeed;
-      drawPetal(p, t);
-    });
+    petals.forEach(p => { p.y += p.speedY; p.x += p.speedX; p.rot += p.rotSpeed; drawPetal(p,t); });
   }
-
-  resize();
-  window.addEventListener('resize', resize);
-  animate(0);
+  resize(); window.addEventListener('resize', resize); animate(0);
 })();
 
-// ===================== GAME STATE =====================
-const LEVELS = {
-  easy:   { cols: 9,  rows: 9,  mines: 10, name: '初級' },
-  medium: { cols: 16, rows: 16, mines: 40, name: '中級' },
-  hard:   { cols: 30, rows: 16, mines: 99, name: '上級' }
+// ===================== LEVEL DEFINITIONS =====================
+// 画面サイズに合わせて初期化時に cols/rows を動的計算する
+// ここでは mines 数と「モード」だけ固定
+const LEVEL_DEFS = {
+  easy:   { mines: 10, name: '初級' },
+  medium: { mines: 40, name: '中級' },
+  hard:   { mines: 99, name: '上級' }
 };
+
+// 盤面サイズをビューポートから自動計算
+function calcGridSize(level) {
+  // ヘッダー高さ概算（game-header + mode-bar）
+  const headerH = 100;
+  const padding = 16;
+  const vw = window.innerWidth  - padding;
+  const vh = window.innerHeight - headerH - padding;
+
+  if (level === 'easy') {
+    // 9×9 固定、セルサイズを中央寄せのため大きめに
+    const cs = Math.floor(Math.min(vw / 9, vh / 9));
+    return { cols: 9, rows: 9, cellSize: Math.min(cs, 40) };
+  }
+  if (level === 'medium') {
+    // 縦長：幅を狭く（cols=9）、縦を多く
+    const cols = 9;
+    const cs = Math.floor(Math.min(vw / cols, vh / 20));
+    const rows = Math.floor(vh / Math.max(cs, 24));
+    return { cols, rows: Math.max(rows, 16), cellSize: Math.max(cs, 24) };
+  }
+  if (level === 'hard') {
+    // 縦長でスクロールなし：cols を画面幅から、rows を画面高から決める
+    const cs = Math.max(20, Math.floor(Math.min(vw / 16, vh / 30)));
+    const cols = Math.floor(vw / cs);
+    const rows = Math.floor(vh / cs);
+    return { cols, rows, cellSize: cs };
+  }
+}
 
 let state = {
   level: 'easy',
   cols: 9, rows: 9, mines: 10,
-  board: [],
-  revealed: [],
-  flagged: [],
-  gameOver: false,
-  started: false,
-  timer: 0,
-  timerInterval: null,
-  remainingMines: 10
+  board: [], revealed: [], flagged: [],
+  gameOver: false, started: false,
+  timer: 0, timerInterval: null,
+  remainingMines: 10,
+  mode: 'dig'  // 'dig' | 'flag'
 };
 
-// ===================== SCREEN MANAGEMENT =====================
+// ===================== SCREEN =====================
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen-' + name).classList.add('active');
@@ -649,13 +644,17 @@ function showScreen(name) {
   if (name === 'title') stopTimer();
 }
 
+// ===================== MODE =====================
+function setMode(m) {
+  state.mode = m;
+  document.getElementById('mode-dig').classList.toggle('active', m === 'dig');
+  document.getElementById('mode-flag').classList.toggle('active', m === 'flag');
+}
+
 // ===================== GAME INIT =====================
 function startGame(level) {
   state.level = level;
-  const lv = LEVELS[level];
-  state.cols = lv.cols;
-  state.rows = lv.rows;
-  state.mines = lv.mines;
+  state.mines = LEVEL_DEFS[level].mines;
   resetGame();
   showScreen('game');
 }
@@ -664,44 +663,43 @@ function resetGame() {
   stopTimer();
   hideOverlay();
   state.gameOver = false;
-  state.started = false;
-  state.timer = 0;
+  state.started  = false;
+  state.timer    = 0;
   state.remainingMines = state.mines;
+  setMode('dig');
+
+  const grid = calcGridSize(state.level);
+  state.cols     = grid.cols;
+  state.rows     = grid.rows;
+  document.documentElement.style.setProperty('--cell-size', grid.cellSize + 'px');
 
   const total = state.cols * state.rows;
-  state.board   = new Array(total).fill(0);
+  state.board    = new Array(total).fill(0);
   state.revealed = new Array(total).fill(false);
   state.flagged  = new Array(total).fill(false);
 
   updateTimerDisplay();
   updateMineDisplay();
   document.getElementById('reset-btn').textContent = '🙂';
-
-  // Cell size based on viewport
-  const vw = window.innerWidth - 16;
-  const vh = window.innerHeight - 120;
-  const cs = Math.max(24, Math.min(36, Math.floor(Math.min(vw / state.cols, vh / state.rows))));
-  document.documentElement.style.setProperty('--cell-size', cs + 'px');
-
   renderBoard();
 }
 
 function placeMines(safeIdx) {
   const total = state.cols * state.rows;
   let placed = 0;
-  const safe = new Set([safeIdx,
-    safeIdx - 1, safeIdx + 1,
-    safeIdx - state.cols - 1, safeIdx - state.cols, safeIdx - state.cols + 1,
-    safeIdx + state.cols - 1, safeIdx + state.cols, safeIdx + state.cols + 1
-  ]);
+  const safe = new Set();
+  const r0 = Math.floor(safeIdx / state.cols);
+  const c0 = safeIdx % state.cols;
+  for (let dr = -1; dr <= 1; dr++)
+    for (let dc = -1; dc <= 1; dc++) {
+      const nr = r0+dr, nc = c0+dc;
+      if (nr>=0 && nr<state.rows && nc>=0 && nc<state.cols)
+        safe.add(nr*state.cols+nc);
+    }
   while (placed < state.mines) {
     const r = Math.floor(Math.random() * total);
-    if (!safe.has(r) && state.board[r] !== -1) {
-      state.board[r] = -1;
-      placed++;
-    }
+    if (!safe.has(r) && state.board[r] !== -1) { state.board[r] = -1; placed++; }
   }
-  // Compute numbers
   for (let i = 0; i < total; i++) {
     if (state.board[i] === -1) continue;
     state.board[i] = countAdjacentMines(i);
@@ -715,39 +713,27 @@ function countAdjacentMines(idx) {
 }
 
 function forEachNeighbor(idx, cb) {
-  const r = Math.floor(idx / state.cols);
-  const c = idx % state.cols;
-  for (let dr = -1; dr <= 1; dr++) {
+  const r = Math.floor(idx / state.cols), c = idx % state.cols;
+  for (let dr = -1; dr <= 1; dr++)
     for (let dc = -1; dc <= 1; dc++) {
       if (dr === 0 && dc === 0) continue;
-      const nr = r + dr, nc = c + dc;
-      if (nr >= 0 && nr < state.rows && nc >= 0 && nc < state.cols) {
-        cb(nr * state.cols + nc);
-      }
+      const nr = r+dr, nc = c+dc;
+      if (nr>=0 && nr<state.rows && nc>=0 && nc<state.cols) cb(nr*state.cols+nc);
     }
-  }
 }
 
-// ===================== BOARD RENDER =====================
+// ===================== RENDER =====================
 function renderBoard() {
   const board = document.getElementById('game-board');
   board.innerHTML = '';
   board.style.gridTemplateColumns = `repeat(${state.cols}, var(--cell-size))`;
-
   const total = state.cols * state.rows;
   for (let i = 0; i < total; i++) {
     const cell = document.createElement('div');
     cell.className = 'cell';
     cell.dataset.idx = i;
     cell.addEventListener('click', onCellClick);
-    cell.addEventListener('contextmenu', e => { e.preventDefault(); onCellFlag(parseInt(cell.dataset.idx)); });
-    // Long press for mobile flag
-    let pressTimer = null;
-    cell.addEventListener('touchstart', e => {
-      pressTimer = setTimeout(() => { onCellFlag(parseInt(cell.dataset.idx)); pressTimer = null; }, 400);
-    }, { passive: true });
-    cell.addEventListener('touchend', () => { if (pressTimer) clearTimeout(pressTimer); });
-    cell.addEventListener('touchmove', () => { if (pressTimer) clearTimeout(pressTimer); });
+    cell.addEventListener('contextmenu', e => { e.preventDefault(); onCellFlagByIdx(parseInt(cell.dataset.idx)); });
     board.appendChild(cell);
   }
   updateAllCells();
@@ -755,16 +741,14 @@ function renderBoard() {
 
 function updateAllCells() {
   const cells = document.getElementById('game-board').children;
-  for (let i = 0; i < cells.length; i++) {
-    updateCell(i, cells[i]);
-  }
+  for (let i = 0; i < cells.length; i++) updateCell(i, cells[i]);
 }
 
 function updateCell(i, el) {
   if (!el) el = document.getElementById('game-board').children[i];
   el.className = 'cell';
   el.textContent = '';
-
+  el.style.fontSize = '';
   if (state.revealed[i]) {
     el.classList.add('revealed');
     if (state.board[i] === -1) {
@@ -773,43 +757,34 @@ function updateCell(i, el) {
     } else if (state.board[i] > 0) {
       el.textContent = state.board[i];
       el.classList.add('n' + state.board[i]);
-      el.style.fontSize = '';
-    } else {
-      el.style.fontSize = '';
     }
   } else if (state.flagged[i]) {
     el.classList.add('flagged');
-    el.innerHTML = '<span class="flag-indicator">🚩</span>';
-  } else {
-    el.style.fontSize = '';
+    el.textContent = '🚩';
+    el.style.fontSize = 'calc(var(--cell-size) * 0.55)';
   }
 }
 
-// ===================== GAME LOGIC =====================
+// ===================== CELL ACTIONS =====================
 function onCellClick(e) {
   const i = parseInt(e.currentTarget.dataset.idx);
-  if (state.gameOver || state.revealed[i] || state.flagged[i]) return;
+  if (state.gameOver) return;
 
-  if (!state.started) {
-    state.started = true;
-    placeMines(i);
-    startTimer();
-  }
-
-  if (state.board[i] === -1) {
-    // LOSE
-    revealAllMines(i);
-    endGame(false);
+  if (state.mode === 'flag') {
+    onCellFlagByIdx(i);
     return;
   }
 
+  // 掘るモード
+  if (state.revealed[i] || state.flagged[i]) return;
+  if (!state.started) { state.started = true; placeMines(i); startTimer(); }
+  if (state.board[i] === -1) { revealAllMines(i); endGame(false); return; }
   floodReveal(i);
   checkWin();
 }
 
-function onCellFlag(i) {
+function onCellFlagByIdx(i) {
   if (state.gameOver || state.revealed[i]) return;
-  if (!state.started && !state.flagged[i]) return; // Can't flag before start
   state.flagged[i] = !state.flagged[i];
   state.remainingMines += state.flagged[i] ? -1 : 1;
   updateMineDisplay();
@@ -823,9 +798,7 @@ function floodReveal(i) {
     if (state.revealed[cur] || state.flagged[cur]) continue;
     state.revealed[cur] = true;
     updateCell(cur);
-    if (state.board[cur] === 0) {
-      forEachNeighbor(cur, ni => { if (!state.revealed[ni]) stack.push(ni); });
-    }
+    if (state.board[cur] === 0) forEachNeighbor(cur, ni => { if (!state.revealed[ni]) stack.push(ni); });
   }
 }
 
@@ -834,117 +807,87 @@ function revealAllMines(hitIdx) {
   const cells = document.getElementById('game-board').children;
   for (let i = 0; i < total; i++) {
     if (state.board[i] === -1 && !state.flagged[i]) {
-      state.revealed[i] = true;
-      updateCell(i, cells[i]);
+      state.revealed[i] = true; updateCell(i, cells[i]);
     }
-    // Wrong flags
     if (state.flagged[i] && state.board[i] !== -1) {
-      cells[i].textContent = '❌';
-      cells[i].classList.add('revealed');
+      cells[i].textContent = '❌'; cells[i].classList.add('revealed');
       cells[i].style.fontSize = 'calc(var(--cell-size) * 0.55)';
     }
   }
-  // Highlight hit mine
   if (cells[hitIdx]) cells[hitIdx].classList.add('mine-hit');
 }
 
 function checkWin() {
   const total = state.cols * state.rows;
-  for (let i = 0; i < total; i++) {
+  for (let i = 0; i < total; i++)
     if (state.board[i] !== -1 && !state.revealed[i]) return;
-  }
   endGame(true);
 }
 
 function endGame(won) {
-  state.gameOver = true;
-  stopTimer();
+  state.gameOver = true; stopTimer();
   document.getElementById('reset-btn').textContent = won ? '😎' : '😵';
-
   const time = state.timer;
   let bestMsg = '';
-
   if (won) {
     const rec = getRecord(state.level);
     const isNew = !rec.bestTime || time < rec.bestTime;
     rec.clearCount = (rec.clearCount || 0) + 1;
     if (isNew) rec.bestTime = time;
     saveRecord(state.level, rec);
-    if (isNew) bestMsg = '🎉 新記録！';
-    else bestMsg = `ベスト: ${formatTime(rec.bestTime)} / ${rec.clearCount}回クリア`;
+    bestMsg = isNew ? '🎉 新記録！' : `ベスト: ${formatTime(rec.bestTime)} / ${rec.clearCount}回クリア`;
   }
-
   setTimeout(() => {
     document.getElementById('ov-emoji').textContent = won ? '🎉' : '💥';
     document.getElementById('ov-title').textContent = won ? 'クリア！' : 'ゲームオーバー';
-    document.getElementById('ov-sub').textContent   = won ? LEVELS[state.level].name + 'コース' : 'また挑戦しよう！';
+    document.getElementById('ov-sub').textContent   = won ? LEVEL_DEFS[state.level].name + 'コース' : 'また挑戦しよう！';
     document.getElementById('ov-time').textContent  = won ? formatTime(time) : '';
     document.getElementById('ov-best').textContent  = bestMsg;
     document.getElementById('overlay').classList.add('show');
   }, won ? 300 : 600);
 }
 
-function hideOverlay() {
-  document.getElementById('overlay').classList.remove('show');
-}
+function hideOverlay() { document.getElementById('overlay').classList.remove('show'); }
 
 // ===================== TIMER =====================
 function startTimer() {
-  state.timer = 0;
-  updateTimerDisplay();
+  state.timer = 0; updateTimerDisplay();
   state.timerInterval = setInterval(() => {
-    if (state.timer < 999) {
-      state.timer++;
-      updateTimerDisplay();
-    }
+    if (state.timer < 999) { state.timer++; updateTimerDisplay(); }
   }, 1000);
 }
-
-function stopTimer() {
-  clearInterval(state.timerInterval);
-  state.timerInterval = null;
-}
-
+function stopTimer() { clearInterval(state.timerInterval); state.timerInterval = null; }
 function updateTimerDisplay() {
-  document.getElementById('timer-display').textContent = String(state.timer).padStart(3, '0');
+  document.getElementById('timer-display').textContent = String(state.timer).padStart(3,'0');
 }
-
 function updateMineDisplay() {
   const v = Math.max(-99, Math.min(999, state.remainingMines));
-  const s = v < 0 ? '-' + String(Math.abs(v)).padStart(2, '0') : String(v).padStart(3, '0');
-  document.getElementById('mine-count').textContent = s;
+  document.getElementById('mine-count').textContent =
+    v < 0 ? '-' + String(Math.abs(v)).padStart(2,'0') : String(v).padStart(3,'0');
 }
-
 function formatTime(sec) {
   if (!sec && sec !== 0) return '--:--';
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return m + ':' + String(s).padStart(2, '0');
+  return Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0');
 }
 
 // ===================== RECORDS =====================
 function getRecord(level) {
-  try {
-    const d = localStorage.getItem('msrec_' + level);
-    return d ? JSON.parse(d) : {};
-  } catch(e) { return {}; }
+  try { const d = localStorage.getItem('msrec_'+level); return d ? JSON.parse(d) : {}; }
+  catch(e) { return {}; }
 }
-
 function saveRecord(level, data) {
-  try { localStorage.setItem('msrec_' + level, JSON.stringify(data)); } catch(e) {}
+  try { localStorage.setItem('msrec_'+level, JSON.stringify(data)); } catch(e) {}
 }
-
 function resetRecords() {
   if (!confirm('記録をすべてリセットしますか？')) return;
-  ['easy','medium','hard'].forEach(l => localStorage.removeItem('msrec_' + l));
+  ['easy','medium','hard'].forEach(l => localStorage.removeItem('msrec_'+l));
   renderRecords();
 }
-
 function renderRecords() {
   const defs = [
-    { level: 'hard',   icon: '🔴', name: '上級コース', badgeClass: 'badge-hard',   badgeText: 'HARD'   },
-    { level: 'medium', icon: '🟠', name: '中級コース', badgeClass: 'badge-medium', badgeText: 'MEDIUM' },
-    { level: 'easy',   icon: '🟢', name: '初級コース', badgeClass: 'badge-easy',   badgeText: 'EASY'   },
+    { level:'hard',   icon:'🔴', name:'上級コース', badgeClass:'badge-hard',   badgeText:'HARD'   },
+    { level:'medium', icon:'🟠', name:'中級コース', badgeClass:'badge-medium', badgeText:'MEDIUM' },
+    { level:'easy',   icon:'🟢', name:'初級コース', badgeClass:'badge-easy',   badgeText:'EASY'   },
   ];
   const container = document.getElementById('record-content');
   container.innerHTML = '';
@@ -963,11 +906,11 @@ function renderRecords() {
       <div class="record-rows">
         <div class="record-row">
           <span class="rr-label">🏅 ベストタイム</span>
-          <span class="rr-value ${best ? '' : 'none'}">${best || '未クリア'}</span>
+          <span class="rr-value ${best?'':'none'}">${best||'未クリア'}</span>
         </div>
         <div class="record-row">
           <span class="rr-label">✅ クリア回数</span>
-          <span class="rr-value ${clears ? '' : 'none'}">${clears ? clears + '回' : '未クリア'}</span>
+          <span class="rr-value ${clears?'':'none'}">${clears?clears+'回':'未クリア'}</span>
         </div>
       </div>`;
     container.appendChild(card);

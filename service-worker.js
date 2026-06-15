@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sakusaku-minesweeper-v1';
+const CACHE_NAME = 'sakusaku-minesweeper-v2';
 const ASSETS = [
   './index.html',
   './manifest.json',

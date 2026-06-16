@@ -448,6 +448,26 @@
     border-radius: 10px; color: #e74c3c; font-size: 14px; font-weight: 700;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
+
+  /* ===== キャッシュ完了バナー ===== */
+  #cache-banner {
+    position: fixed;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #27ae60;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    z-index: 9999;
+    white-space: nowrap;
+    transition: top 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+  }
+  #cache-banner.show { top: 0; }
 </style>
 </head>
 <body>
@@ -921,8 +941,34 @@ function renderRecords() {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./service-worker.js')
-      .catch(e => console.warn('SW registration failed:', e));
+      .then(reg => {
+        console.log('[SW] 登録成功:', reg.scope);
+      })
+      .catch(e => console.warn('[SW] 登録失敗:', e));
+
+    // Service Workerからのメッセージを受信してバナー表示
+    navigator.serviceWorker.addEventListener('message', event => {
+      if (event.data && event.data.type === 'CACHE_READY') {
+        showCacheBanner('✅ オフライン対応完了！このアプリは機内モードでも使えます');
+      }
+    });
   });
+}
+
+function showCacheBanner(msg) {
+  let banner = document.getElementById('cache-banner');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'cache-banner';
+    document.body.appendChild(banner);
+  }
+  banner.textContent = msg;
+  // 少し遅らせてアニメーション発火
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { banner.classList.add('show'); });
+  });
+  // 4秒後に消える
+  setTimeout(() => { banner.classList.remove('show'); }, 4000);
 }
 </script>
 </body>

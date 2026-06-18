@@ -466,9 +466,119 @@
     white-space: nowrap;
     transition: top 0.4s cubic-bezier(0.34,1.56,0.64,1);
     pointer-events: none;
+    max-width: 90vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   #cache-banner.show { top: 0; }
+  #cache-banner.warn { background: #e67e22; }
+  #cache-banner.err  { background: #c0392b; }
+
+  /* ===== 診断パネル（DevToolsが使えない環境向け） ===== */
+  #diag-toggle {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(34,45,74,0.92);
+    border: 1px solid rgba(126,200,227,0.4);
+    color: var(--blue);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9998;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+
+  #diag-panel {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,28,0.97);
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    padding: 16px;
+    overflow-y: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #d7e6ff;
+  }
+  #diag-panel.show { display: flex; }
+
+  #diag-panel h3 {
+    font-size: 15px;
+    color: var(--blue);
+    margin-bottom: 10px;
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+
+  .diag-section {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .diag-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .diag-row:last-child { border-bottom: none; }
+  .diag-key { color: #8da3c8; flex-shrink: 0; }
+  .diag-val { text-align: right; word-break: break-all; }
+  .diag-ok  { color: #2ecc71; }
+  .diag-bad { color: #e74c3c; }
+  .diag-pending { color: #f1c40f; }
+
+  .diag-list {
+    max-height: 160px;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.3);
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .diag-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .diag-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(126,200,227,0.15);
+    color: var(--blue);
+    font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+  }
+  .diag-btn.danger { background: rgba(231,76,60,0.15); color: #e74c3c; }
+
+  #diag-close {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
 </style>
+
 </head>
 <body>
 
@@ -937,39 +1047,196 @@ function renderRecords() {
   });
 }
 
-// ===================== PWA =====================
+// ===================== PWA & 診断パネル =====================
+let swDiag = {
+  registered: false,
+  scope: '',
+  scriptURL: '',
+  controllerExists: false,
+  installState: 'unknown',     // unknown / installing / installed(active待ち) / activated
+  cacheVersion: '',
+  cachedUrls: [],
+  failedUrls: [],
+  lastEvent: '起動直後'
+};
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js')
+    navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' })
       .then(reg => {
-        console.log('[SW] 登録成功:', reg.scope);
-      })
-      .catch(e => console.warn('[SW] 登録失敗:', e));
+        swDiag.registered = true;
+        swDiag.scope = reg.scope;
+        swDiag.scriptURL = (reg.active && reg.active.scriptURL) ||
+                           (reg.installing && reg.installing.scriptURL) ||
+                           (reg.waiting && reg.waiting.scriptURL) || '';
+        swDiag.lastEvent = 'register() 成功';
+        refreshDiagPanel();
 
-    // Service Workerからのメッセージを受信してバナー表示
+        // インストール/アクティベートの状態変化を監視
+        const trackWorker = sw => {
+          if (!sw) return;
+          swDiag.installState = sw.state;
+          refreshDiagPanel();
+          sw.addEventListener('statechange', () => {
+            swDiag.installState = sw.state;
+            swDiag.lastEvent = 'state: ' + sw.state;
+            refreshDiagPanel();
+          });
+        };
+        trackWorker(reg.installing || reg.waiting || reg.active);
+
+        reg.addEventListener('updatefound', () => {
+          trackWorker(reg.installing);
+        });
+      })
+      .catch(e => {
+        swDiag.lastEvent = '登録失敗: ' + e;
+        refreshDiagPanel();
+      });
+
+    // Service Workerからのメッセージを受信
     navigator.serviceWorker.addEventListener('message', event => {
-      if (event.data && event.data.type === 'CACHE_READY') {
-        showCacheBanner('✅ オフライン対応完了！このアプリは機内モードでも使えます');
+      const data = event.data || {};
+      if (data.type === 'SW_INSTALL_DONE') {
+        swDiag.cacheVersion = data.version;
+        swDiag.cachedUrls = data.succeeded || [];
+        swDiag.failedUrls = data.failed || [];
+        swDiag.lastEvent = 'インストール完了 (' + data.succeeded.length + '件成功 / ' + data.failed.length + '件失敗)';
+        if (data.failed.length === 0) {
+          showCacheBanner('✅ オフライン対応完了！機内モードでも起動できます', 'ok');
+        } else {
+          showCacheBanner('⚠ 一部ファイルのキャッシュに失敗しました（' + data.failed.length + '件）', 'warn');
+        }
+        refreshDiagPanel();
+      }
+      if (data.type === 'SW_ACTIVATED') {
+        swDiag.installState = 'activated';
+        swDiag.cacheVersion = data.version;
+        swDiag.lastEvent = 'activated (' + data.version + ')';
+        refreshDiagPanel();
+      }
+      if (data.type === 'SW_STATUS') {
+        swDiag.cacheVersion = data.version;
+        swDiag.cachedUrls = data.cachedUrls || [];
+        refreshDiagPanel();
       }
     });
+
+    // controller の有無を定期チェック（インストール直後はnullのことがある）
+    setInterval(() => {
+      swDiag.controllerExists = !!navigator.serviceWorker.controller;
+      refreshDiagPanel();
+    }, 1000);
   });
+} else {
+  swDiag.lastEvent = 'この環境はService Worker非対応';
 }
 
-function showCacheBanner(msg) {
+function showCacheBanner(msg, kind) {
   let banner = document.getElementById('cache-banner');
   if (!banner) {
     banner = document.createElement('div');
     banner.id = 'cache-banner';
     document.body.appendChild(banner);
   }
+  banner.className = kind === 'warn' ? 'warn' : (kind === 'err' ? 'err' : '');
   banner.textContent = msg;
-  // 少し遅らせてアニメーション発火
   requestAnimationFrame(() => {
     requestAnimationFrame(() => { banner.classList.add('show'); });
   });
-  // 4秒後に消える
-  setTimeout(() => { banner.classList.remove('show'); }, 4000);
+  setTimeout(() => { banner.classList.remove('show'); }, 5000);
 }
+
+// ----- 診断パネル -----
+function toggleDiagPanel() {
+  const panel = document.getElementById('diag-panel');
+  panel.classList.toggle('show');
+  if (panel.classList.contains('show')) {
+    requestStatus();
+    refreshDiagPanel();
+  }
+}
+
+function requestStatus() {
+  if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+    navigator.serviceWorker.controller.postMessage({ type: 'GET_STATUS' });
+  }
+}
+
+function refreshDiagPanel() {
+  const panel = document.getElementById('diag-panel');
+  if (!panel || !panel.classList.contains('show')) return;
+
+  const yn = (b) => b
+    ? '<span class="diag-ok">あり ✓</span>'
+    : '<span class="diag-bad">なし ✕</span>';
+
+  const stateColor = swDiag.installState === 'activated' ? 'diag-ok'
+    : (swDiag.installState === 'redundant' ? 'diag-bad' : 'diag-pending');
+
+  document.getElementById('diag-body').innerHTML = `
+    <div class="diag-section">
+      <h3 style="font-size:13px;">Service Worker 登録状態</h3>
+      <div class="diag-row"><span class="diag-key">registered</span><span class="diag-val">${yn(swDiag.registered)}</span></div>
+      <div class="diag-row"><span class="diag-key">state</span><span class="diag-val ${stateColor}">${swDiag.installState}</span></div>
+      <div class="diag-row"><span class="diag-key">controller</span><span class="diag-val">${yn(swDiag.controllerExists)}</span></div>
+      <div class="diag-row"><span class="diag-key">scope</span><span class="diag-val">${swDiag.scope || '-'}</span></div>
+      <div class="diag-row"><span class="diag-key">scriptURL</span><span class="diag-val">${swDiag.scriptURL || '-'}</span></div>
+      <div class="diag-row"><span class="diag-key">最終イベント</span><span class="diag-val">${swDiag.lastEvent}</span></div>
+    </div>
+
+    <div class="diag-section">
+      <h3 style="font-size:13px;">キャッシュ (${swDiag.cacheVersion || '-'})</h3>
+      <div class="diag-row"><span class="diag-key">成功</span><span class="diag-val diag-ok">${swDiag.cachedUrls.length}件</span></div>
+      <div class="diag-row"><span class="diag-key">失敗</span><span class="diag-val ${swDiag.failedUrls.length ? 'diag-bad':'diag-ok'}">${swDiag.failedUrls.length}件</span></div>
+      <div class="diag-list">${
+        swDiag.cachedUrls.length
+          ? swDiag.cachedUrls.map(u => '✓ ' + u.replace(location.origin, '')).join('<br>')
+          : '(まだ取得できていません。下のボタンで再取得してください)'
+      }${
+        swDiag.failedUrls.length
+          ? '<br><span style="color:#e74c3c;">' + swDiag.failedUrls.map(u => '✕ ' + u).join('<br>') + '</span>'
+          : ''
+      }</div>
+      <div class="diag-btns">
+        <button class="diag-btn" onclick="requestStatus()">再取得</button>
+        <button class="diag-btn danger" onclick="clearAllCaches()">キャッシュ削除</button>
+      </div>
+    </div>
+
+    <div class="diag-section">
+      <h3 style="font-size:13px;">このページの情報</h3>
+      <div class="diag-row"><span class="diag-key">URL</span><span class="diag-val">${location.href}</span></div>
+      <div class="diag-row"><span class="diag-key">オンライン状態</span><span class="diag-val ${navigator.onLine ? 'diag-ok':'diag-bad'}">${navigator.onLine ? 'オンライン':'オフライン'}</span></div>
+    </div>
+  `;
+}
+
+async function clearAllCaches() {
+  if (!confirm('すべてのキャッシュを削除しますか？\n（次回オンライン起動時に再キャッシュされます）')) return;
+  const keys = await caches.keys();
+  await Promise.all(keys.map(k => caches.delete(k)));
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.controller.postMessage({ type: 'GET_STATUS' });
+  }
+  swDiag.cachedUrls = [];
+  swDiag.lastEvent = 'キャッシュを手動削除しました';
+  refreshDiagPanel();
+  alert('キャッシュを削除しました。');
+}
+
+window.addEventListener('online',  () => refreshDiagPanel());
+window.addEventListener('offline', () => refreshDiagPanel());
+
 </script>
+<!-- ==================== 診断パネル ==================== -->
+<button id="diag-toggle" onclick="toggleDiagPanel()" title="オフライン診断">🔧</button>
+
+<div id="diag-panel">
+  <button id="diag-close" onclick="toggleDiagPanel()">✕</button>
+  <h3>🔧 オフライン診断パネル</h3>
+  <div id="diag-body"></div>
+</div>
+
 </body>
 </html>

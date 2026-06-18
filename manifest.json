@@ -3,6 +3,7 @@
   "short_name": "マインスイーパー",
   "description": "さくさく遊べるマインスイーパー",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1a2035",
   "theme_color": "#1a2035",
